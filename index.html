@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Website Development Proposal — WD-2025-001</title>
+<title>Website Development Proposal — WD-2026-001</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -256,6 +256,98 @@
   .term-cell .t-label{font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:var(--gold);}
   .term-cell .t-value{font-family:'Playfair Display', serif; font-size:19px; margin-top:10px; font-weight:500;}
 
+  /* ================= PRICING TABLE — THE FORMULA ================= */
+  .price-table-wrap{
+    margin-top:44px; border:1px solid var(--line); border-radius:2px; overflow:hidden;
+    background:var(--noir-2);
+  }
+  .price-table{
+    width:100%; border-collapse:collapse; font-size:14.5px;
+  }
+  .price-table thead th{
+    text-align:left; font-size:10.5px; letter-spacing:0.18em; text-transform:uppercase; color:var(--gold);
+    font-weight:600; padding:18px 24px; border-bottom:1px solid var(--line); background:var(--card-2);
+  }
+  .price-table thead th.col-num{width:48px; text-align:center;}
+  .price-table thead th.col-cost{text-align:right; white-space:nowrap;}
+  .price-table tbody td{
+    padding:20px 24px; border-bottom:1px solid var(--line-soft); vertical-align:top;
+    color:var(--ivory-dim); font-weight:300;
+  }
+  .price-table tbody tr:last-child td{border-bottom:none;}
+  .price-table tbody tr{transition:background 0.3s ease;}
+  .price-table tbody tr:hover{background:rgba(201,160,95,0.04);}
+  .price-table td.col-num{
+    text-align:center; font-family:'Playfair Display', serif; color:var(--gold); font-size:15px;
+  }
+  .price-table td.col-deliverable{color:var(--ivory); font-weight:400; max-width:230px;}
+  .price-table td.col-deliverable .sub{
+    display:block; margin-top:4px; font-size:12.5px; color:var(--ivory-dim); font-weight:300; font-style:italic;
+  }
+  .price-table td.col-value{font-size:13.5px; max-width:230px;}
+  .price-table td.col-cost{
+    text-align:right; font-family:'Playfair Display', serif; color:var(--gold-bright);
+    font-size:17px; font-weight:500; white-space:nowrap;
+  }
+
+  .price-table tfoot td{
+    padding:18px 24px; border-top:1px solid var(--line); font-family:'Playfair Display', serif;
+  }
+  .price-table tfoot tr.subtotal td{
+    color:var(--ivory-dim); font-size:14px; font-style:italic; padding-top:22px;
+  }
+  .price-table tfoot tr.buffer td{
+    color:var(--ivory-dim); font-size:14px; font-style:italic;
+  }
+  .price-table tfoot tr.grand-total td{
+    background:var(--card); color:var(--ivory); font-size:19px; font-weight:600; padding:24px;
+    border-top:1px solid var(--gold);
+  }
+  .price-table tfoot td.col-cost{text-align:right; color:var(--gold-bright);}
+  .price-table tfoot tr.grand-total td.col-cost{font-size:26px; color:var(--gold-bright);}
+  .price-table tfoot tr.grand-total td.col-label{letter-spacing:0.06em;}
+
+  .price-table-note{
+    margin-top:20px; font-size:13px; color:var(--ivory-dim); font-weight:300; font-style:italic;
+    max-width:600px;
+  }
+
+  /* Mobile stacked card version of pricing table */
+  .price-cards{display:none;}
+  .price-card{
+    border:1px solid var(--line); border-bottom:none; padding:22px 20px; background:var(--noir-2);
+  }
+  .price-card:last-of-type{border-bottom:1px solid var(--line);}
+  .price-card-top{display:flex; justify-content:space-between; align-items:flex-start; gap:12px;}
+  .price-card-num{
+    font-family:'Playfair Display', serif; color:var(--gold); font-size:13px; flex-shrink:0;
+    border:1px solid var(--line); border-radius:50%; width:26px; height:26px; display:flex;
+    align-items:center; justify-content:center; margin-top:1px;
+  }
+  .price-card-title{color:var(--ivory); font-size:15px; font-weight:500; flex:1;}
+  .price-card-value{font-size:13px; color:var(--ivory-dim); font-weight:300; margin-top:10px; padding-left:38px;}
+  .price-card-cost{
+    font-family:'Playfair Display', serif; color:var(--gold-bright); font-size:17px; font-weight:500;
+    margin-top:12px; padding-left:38px;
+  }
+  .price-summary-cards{
+    border:1px solid var(--line); border-top:none; background:var(--card);
+  }
+  .price-summary-row{
+    display:flex; justify-content:space-between; padding:16px 20px; font-size:14px;
+    color:var(--ivory-dim); font-style:italic; border-bottom:1px solid var(--line-soft);
+  }
+  .price-summary-row.grand{
+    background:var(--card-2); padding:22px 20px; border-bottom:none; border-top:1px solid var(--gold);
+    font-style:normal;
+  }
+  .price-summary-row.grand .label{
+    font-family:'Playfair Display', serif; color:var(--ivory); font-size:17px; font-weight:600;
+  }
+  .price-summary-row.grand .amount{
+    font-family:'Playfair Display', serif; color:var(--gold-bright); font-size:23px; font-weight:600;
+  }
+
   /* ================= INVESTMENT ================= */
   .invest-panel{
     background:linear-gradient(155deg, var(--card-2), var(--noir-2));
@@ -334,6 +426,10 @@
     .accept-line{width:100%;}
     .phase{gap:20px;}
     .phase-dot{width:40px; height:40px; font-size:12px;}
+
+    /* Swap table for stacked cards on mobile */
+    .price-table-wrap{display:none;}
+    .price-cards{display:block;}
   }
 </style>
 </head>
@@ -346,7 +442,7 @@
 <header class="hero">
   <div class="wrap">
     <div class="hero-seal">
-      <div class="hero-seal-text"><br>Web Studio<br>Est. Proposal</div>
+      <div class="hero-seal-text">Maison<br>Web Studio<br>Est. Proposal</div>
     </div>
 
     <div class="hero-kicker eyebrow">Proposal No. WD‑2026‑001 · June 2026</div>
@@ -577,6 +673,153 @@
   </div>
 </section>
 
+<!-- ============ PRICING BREAKDOWN ============ -->
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">The Formula</div>
+      <h2>Cost Allocation</h2>
+      <p>How the total investment breaks down across each part of the build — full transparency, line by line.</p>
+    </div>
+
+    <!-- Desktop / tablet table -->
+    <div class="price-table-wrap reveal">
+      <table class="price-table">
+        <thead>
+          <tr>
+            <th class="col-num">#</th>
+            <th>Deliverable / Scope of Work</th>
+            <th>Value Focus</th>
+            <th class="col-cost">Cost (₹)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-num">1</td>
+            <td class="col-deliverable">  UI/UX
+               Homepage Design<span class="sub">Hero banner, brand intro, testimonials, newsletter, footer</span></td>
+            <td class="col-value">First impression and primary conversion surface for every visitor.</td>
+            <td class="col-cost">₹ 5,000</td>
+          </tr>
+          <tr>
+            <td class="col-num">2</td>
+            <td class="col-deliverable">Product Setup — 6 Products<span class="sub">Images, descriptions, pricing, variants</span></td>
+            <td class="col-value">Accurate, sales‑ready listings for the full launch catalogue.</td>
+            <td class="col-cost">₹ 3,500</td>
+          </tr>
+          <tr>
+            <td class="col-num">3</td>
+            <td class="col-deliverable">Collection &amp; Product Pages<span class="sub">Grid layout, zoom gallery, trust badges, related items</span></td>
+            <td class="col-value">Luxury browsing experience that builds desire and confidence.</td>
+            <td class="col-cost">₹ 4,000</td>
+          </tr>
+          <tr>
+            <td class="col-num">4</td>
+            <td class="col-deliverable">Store Setup &amp; Configuration<span class="sub">Navigation, policy pages, payment &amp; shipping setup</span></td>
+            <td class="col-value">The operational backbone that keeps the store running smoothly.</td>
+            <td class="col-cost">₹ 3,000</td>
+          </tr>
+          <tr>
+            <td class="col-num">5</td>
+            <td class="col-deliverable">Mobile Optimisation<span class="sub">Responsive layout, mobile navigation, fast load times</span></td>
+            <td class="col-value">Most perfume shoppers browse on mobile — this is where sales happen.</td>
+            <td class="col-cost">₹ 2,500</td>
+          </tr>
+          <tr>
+            <td class="col-num">6</td>
+            <td class="col-deliverable">Basic SEO Setup<span class="sub">Meta titles, alt‑text, search‑friendly structure</span></td>
+            <td class="col-value">Search visibility from day one of launch.</td>
+            <td class="col-cost">₹ 1,500</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr class="subtotal">
+            <td colspan="3">Subtotal — Design &amp; Development</td>
+            <td class="col-cost">₹ 19,500</td>
+          </tr>
+          <tr class="buffer">
+            <td colspan="3">Project Buffer / Contingency <em>(minor scope adjustments)</em></td>
+            <td class="col-cost">₹ 500</td>
+          </tr>
+          <tr class="grand-total">
+            <td class="col-label" colspan="3">Final Project Total</td>
+            <td class="col-cost">₹ 20,000</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <!-- Mobile stacked cards -->
+    <div class="price-cards reveal">
+      <div class="price-card">
+        <div class="price-card-top">
+          <div class="price-card-num">1</div>
+          <div class="price-card-title">Homepage Design</div>
+        </div>
+        <div class="price-card-value">Hero banner, brand intro, testimonials, newsletter, footer — the first impression and primary conversion surface.</div>
+        <div class="price-card-cost">₹ 5,000</div>
+      </div>
+      <div class="price-card">
+        <div class="price-card-top">
+          <div class="price-card-num">2</div>
+          <div class="price-card-title">Product Setup — 6 Products</div>
+        </div>
+        <div class="price-card-value">Images, descriptions, pricing, variants — sales‑ready listings for launch.</div>
+        <div class="price-card-cost">₹ 3,500</div>
+      </div>
+      <div class="price-card">
+        <div class="price-card-top">
+          <div class="price-card-num">3</div>
+          <div class="price-card-title">Collection &amp; Product Pages</div>
+        </div>
+        <div class="price-card-value">Grid layout, zoom gallery, trust badges, related items — a luxury browsing experience.</div>
+        <div class="price-card-cost">₹ 4,000</div>
+      </div>
+      <div class="price-card">
+        <div class="price-card-top">
+          <div class="price-card-num">4</div>
+          <div class="price-card-title">Store Setup &amp; Configuration</div>
+        </div>
+        <div class="price-card-value">Navigation, policy pages, payment &amp; shipping setup — the operational backbone.</div>
+        <div class="price-card-cost">₹ 3,000</div>
+      </div>
+      <div class="price-card">
+        <div class="price-card-top">
+          <div class="price-card-num">5</div>
+          <div class="price-card-title">Mobile Optimisation</div>
+        </div>
+        <div class="price-card-value">Responsive layout, mobile navigation, fast load times — where most perfume sales happen.</div>
+        <div class="price-card-cost">₹ 2,500</div>
+      </div>
+      <div class="price-card">
+        <div class="price-card-top">
+          <div class="price-card-num">6</div>
+          <div class="price-card-title">Basic SEO Setup</div>
+        </div>
+        <div class="price-card-value">Meta titles, alt‑text, search‑friendly structure — visibility from day one.</div>
+        <div class="price-card-cost">₹ 1,500</div>
+      </div>
+
+      <div class="price-summary-cards">
+        <div class="price-summary-row">
+          <span>Subtotal — Design &amp; Development</span>
+          <span>₹ 19,500</span>
+        </div>
+        <div class="price-summary-row">
+          <span>Project Buffer / Contingency</span>
+          <span>₹ 500</span>
+        </div>
+        <div class="price-summary-row grand">
+          <span class="label">Final Project Total</span>
+          <span class="amount">₹ 20,000</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="price-table-note reveal">All amounts are in Indian Rupees. The contingency line covers minor, unforeseen adjustments only — it is not billed unless used, and any work beyond this scope will be quoted separately before starting.</p>
+  </div>
+</section>
+
 <!-- ============ INVESTMENT ============ -->
 <section>
   <div class="wrap">
@@ -611,14 +854,14 @@
 
     <div class="accept-cta reveal">
       <p>Client Acceptance</p>
-      <div class="accept-line">Signature &amp; Date</div>
+      <div class="accept-line"> amp; </div>
     </div>
   </div>
 </section>
 
 <footer>
   <span class="proposal-id">WD‑2026‑001</span>
-  <p>All Rights Reserved Designed & Developed By Rohan Dudhare</p>
+  <p>All Rights Reserved Designed &amp; Developed By Rohan Dudhare</p>
 </footer>
 
 <script>
